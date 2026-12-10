@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mrt-linux"
+version = "0.1.0"
+description = "Run Magenta RealTime MRT2 + MRT3 (audio-to-audio) offline on Linux with JAX - unofficial"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "magenta-rt[jax]>=3.0,<3.1",
+    "soundfile",
+    "librosa",
+]
+
+[project.optional-dependencies]
+cuda13 = ["jax[cuda13]"]
+cuda12 = ["jax[cuda12]"]
+
+[project.scripts]
+mrt-linux = "mrt_linux.cli:main"
+
+[tool.setuptools]
+packages = ["mrt_linux"]
